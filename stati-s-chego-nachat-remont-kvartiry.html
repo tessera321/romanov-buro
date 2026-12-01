@@ -110,7 +110,8 @@ html body :is(.r9-t,.rule p,.founder-info>p:not(.founder-quote),.ally-row p,.fou
 <style id="ar-css">
 /* Раздел «Статьи». Шапка, ширина страницы и карточки — классы сайта (.ca-head, .cs-lead, .ca-grid, .ca-card) из «Объектов».
    Размеры шрифта — в rem: на сайте 1rem = 16 px на ноутбуке и до 19,5 px на большом мониторе. */
-.ar .ca-head h1{max-width:26ch}
+.ar .ca-head h1{max-width:28ch;font-size:clamp(1.9rem,2.8vw,2.8rem)!important;line-height:1.12!important}
+.ar.st-list .ca-head h1{font-size:clamp(2.4rem,5vw,4.6rem)!important;line-height:1!important}
 .ar .ca-head .cs-lead{max-width:64ch}
 .ar-meta{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--text-muted);font-size:.875rem;line-height:1.5;margin-top:clamp(18px,2vw,26px)}
 .ar-meta b{color:var(--text-secondary);font-weight:500}
