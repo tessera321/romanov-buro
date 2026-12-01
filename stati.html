@@ -116,8 +116,10 @@ html body :is(.r9-t,.rule p,.founder-info>p:not(.founder-quote),.ally-row p,.fou
 .ar-meta b{color:var(--text-secondary);font-weight:500}
 .ar-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .ar-chips span{font-size:.8125rem;color:var(--text-secondary);border:1px solid var(--border-main);border-radius:99px;padding:5px 12px}
+/* Статья: заголовок, текст с оглавлением и «Читайте также» — одним блоком по центру экрана */
+.ar-c{--ar-gap:clamp(40px,4vw,80px);max-width:calc(50rem + 19rem + var(--ar-gap));margin-inline:auto}
 .ar-main{padding-top:0!important;padding-bottom:clamp(56px,6vw,100px)!important}
-.ar-grid{display:grid;grid-template-columns:minmax(0,50rem) 19rem;gap:clamp(40px,4vw,80px);justify-content:start;align-items:start}
+.ar-grid{display:grid;grid-template-columns:minmax(0,50rem) 19rem;gap:var(--ar-gap);justify-content:space-between;align-items:start}
 .ar-fig{margin:2rem 0}
 .ar-fig img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--bg-surface);border-radius:18px}
 .ar-fig figcaption{font-size:.875rem;line-height:1.5;color:var(--text-muted);margin-top:.7rem}
