@@ -18,6 +18,26 @@
   // ClientID Метрики — в заявку, чтобы потом вернуть договоры в Метрику офлайн-конверсиями
   try { if (window.ym && window.RB_METRIKA_ID) ym(window.RB_METRIKA_ID, 'getClientID', function (id) { try { sessionStorage.setItem('rb_ym_cid', id); } catch (e) {} }); } catch (e) {}
 
+  // Защита от ботов.
+  // 1) Ловушка: в каждую форму добавляется поле website, которого человек не видит
+  //    (вынесено за экран, без фокуса Tab, без автозаполнения). Бот заполняет все поля подряд.
+  // 2) Время: человек не заполнит форму быстрее 3 секунд после загрузки страницы.
+  // 3) Цель Метрики «lead» отправляется только после того, как сервер принял заявку, —
+  //    чтобы автостратегия Директа не училась на ботах.
+  var T0 = Date.now(), firstInput = 0;
+  document.addEventListener('input', function () { if (!firstInput) firstInput = Date.now(); }, true);
+  function addTrap(form) {
+    if (form.querySelector('[name="website"]')) return;
+    var w = document.createElement('div');
+    w.setAttribute('aria-hidden', 'true');
+    w.style.cssText = 'position:absolute!important;left:-9999px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;';
+    w.innerHTML = '<label>Ваш сайт<input type="text" name="website" tabindex="-1" autocomplete="off" value=""></label>';
+    form.appendChild(w);
+  }
+  function trapAll() { document.querySelectorAll('form').forEach(addTrap); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', trapAll); else trapAll();
+  try { new MutationObserver(trapAll).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+
   function txt(el) { return (el && el.textContent || '').replace(/\s+/g, ' ').trim(); }
 
   function labelOf(input, form) {
@@ -33,7 +53,7 @@
   function collect(form) {
     var fields = {}, phone = '';
     form.querySelectorAll('input, textarea, select').forEach(function (el) {
-      if (el.type === 'hidden' || el.type === 'submit' || el.type === 'button' || el.type === 'file') return;
+      if (el.type === 'hidden' || el.type === 'submit' || el.type === 'button' || el.type === 'file' || el.name === 'website') return;
       if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
       var v = el.tagName === 'SELECT' ? txt(el.options[el.selectedIndex]) : (el.value || '').trim();
       if (!v) return;
@@ -73,7 +93,8 @@
       form: form.className || form.id || 'form', block: heading,
       page: document.title, url: location.href,
       referrer: (function () { try { return sessionStorage.getItem('rb_ref') || ''; } catch (e) { return ''; } })(),
-      utm: utm, website: (form.querySelector('[name="website"]') || {}).value || ''
+      utm: utm, website: (form.querySelector('[name="website"]') || {}).value || '',
+      v: 6, t: Date.now() - T0, ti: firstInput ? Date.now() - firstInput : -1
     };
   }
 
@@ -83,6 +104,10 @@
     var data = collect(form);
     if (data.phone.replace(/\D/g, '').length < 10) return;
     form.dataset.leadSent = '1';
+    // Похоже на бота: заполнена ловушка или форма отправлена быстрее 3 секунд.
+    // Ничего не показываем и не отправляем цель — бот не поймёт, что его отсеяли.
+    // Сервер всё равно получает заявку с пометкой и пишет её в отдельный журнал, а не в Telegram.
+    var bot = !!data.website || data.t < 3000;
     var fileInput = form.querySelector('input[type="file"]');
     var file = fileInput && fileInput.files && fileInput.files[0];
 
@@ -94,13 +119,22 @@
     var left = false;
     function go() { if (left) return; left = true; location.href = thanks; }
 
+    // Метрика: цель «lead» — одна на заявку, только если заявка не похожа на бота и сервер её принял
+    // (или ушла запасным путём sendBeacon). Тип объекта и способ связи — параметрами визита.
+    var goalSent = false;
+    function goal() {
+      if (goalSent || bot) return; goalSent = true;
+      try { if (window.ym && window.RB_METRIKA_ID) ym(window.RB_METRIKA_ID, 'reachGoal', 'lead', { obj: type, channel: data.channel || '' }); } catch (err) {}
+    }
+
     function send() {
       var body = JSON.stringify(data);
       setTimeout(go, 3000); // если сеть зависла — заявку всё равно добьёт keepalive/sendBeacon
       try {
         fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); })
-          .catch(function () { if (navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'application/json' })); })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().catch(function () { return {}; }); })
+          .then(function (j) { if (j && j.ok && !j.dup) goal(); })
+          .catch(function () { if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'application/json' }))) goal(); })
           .then(function () { setTimeout(go, 600); });
       } catch (err) { setTimeout(go, 600); }
     }
@@ -123,7 +157,5 @@
     } else {
       send();
     }
-    // Метрика: цель «lead» — одна на отправку; тип объекта и способ связи — параметрами визита
-    try { if (window.ym && window.RB_METRIKA_ID) ym(window.RB_METRIKA_ID, 'reachGoal', 'lead', { obj: type, channel: data.channel || '' }); } catch (err) {}
   }, true);
 })();

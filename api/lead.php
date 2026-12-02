@@ -16,8 +16,26 @@ $raw = file_get_contents('php://input', false, null, 0, 20000);
 $d = json_decode($raw, true);
 if (!is_array($d)) { http_response_code(400); echo '{"ok":false}'; exit; }
 
-// Ловушка для ботов: скрытое поле website должно быть пустым
-if (!empty($d['website'])) { echo '{"ok":true}'; exit; }
+// Защита от ботов. Подозрительная заявка не уходит в Telegram и почту, а пишется в private/spam.log —
+// чтобы при сомнениях её можно было найти. Боту отвечаем «ok», чтобы он не понял, что отсеян.
+//  — скрытое поле website заполнено (человек его не видит);
+//  — форма отправлена быстрее 3 секунд после загрузки страницы (поле t, мс; шлёт lead.js с версии 6);
+//  — телефон из одной повторяющейся цифры.
+// Заявки без поля v (старый lead.js из кэша браузера) принимаются как раньше.
+$spam = '';
+if (!empty($d['website'])) $spam = 'ловушка';
+elseif (isset($d['v']) && isset($d['t']) && is_numeric($d['t']) && (int)$d['t'] < 3000) $spam = 'быстро ' . (int)$d['t'] . ' мс';
+else {
+    $pd = preg_replace('/\D/', '', (string)($d['phone'] ?? ''));
+    if (strlen($pd) === 11 && in_array($pd[0], ['7', '8'], true)) $pd = substr($pd, 1);
+    if (strlen($pd) >= 10 && preg_match('/^(\d)\1+$/', $pd)) $spam = 'телефон';
+}
+if ($spam !== '') {
+    $priv = is_dir(dirname(__DIR__) . '/private') ? dirname(__DIR__) . '/private' : dirname(__DIR__, 2) . '/private';
+    $ipS = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '')[0];
+    @file_put_contents("$priv/spam.log", date('c') . " [$spam] ip=" . substr($ipS, 0, 64) . ' ' . mb_substr($raw, 0, 1500) . "\n", FILE_APPEND | LOCK_EX);
+    echo '{"ok":true}'; exit;
+}
 
 $clean = function ($v, $max = 300) {
     $v = is_scalar($v) ? (string)$v : '';

@@ -1,0 +1,73 @@
+/*lt1113c*/
+/* «60 человек»: 1024 — фото слева, имя/цитата/подпись справа, ниже 3 вертикальные карточки */
+@media (min-width:901px) and (max-width:1180px){
+.team-founder{grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;column-gap:var(--cg,28px)!important;row-gap:0!important;align-items:start!important}
+.team-founder>.founder-video{grid-column:1!important;grid-row:1/7!important;min-height:380px!important;height:100%!important;align-self:stretch!important}
+.team-founder>.founder-info{display:contents!important}
+.team-founder>.founder-info>:not(.founder-facts){grid-column:2!important}
+.team-founder>.founder-info>.founder-facts{grid-column:1/-1!important;grid-row:7!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;margin:28px 0 0!important;padding-top:0!important}
+.founder-info .founder-facts>div{display:grid!important;grid-template-columns:1fr!important;row-gap:10px!important;align-items:start!important;align-content:start!important;padding:22px!important}
+.founder-info .founder-facts>div p{grid-column:auto!important}
+html body .founder-info .founder-facts p{font-size:15px!important}
+}
+/* «Свой человек»: 1920 и 2560 — кадр выше, голова не режется */
+@media (min-width:1681px){
+.ally .ally-photo{aspect-ratio:3/2!important;height:auto!important;align-self:center!important;background-position:30% 6%!important}
+}
+/* лид-магниты на 1024 — мокапы крупнее */
+@media (min-width:901px) and (max-width:1180px){
+html body .lm-card.wide:has(.lm-chkimg) .lm-chkimg{width:88%!important;max-width:none!important;margin:-96px auto -40px -12px!important}
+html body .lm-card.full:has(.lm-catimg) .lm-catimg{width:112%!important;max-width:none!important;margin:-90px 0 -44px -40px!important}
+}
+/* инженерные системы: карусель вместо коллажа */
+.eng-car{position:relative;min-width:0;display:flex;flex-direction:column;gap:12px}
+.eng-car-nav{display:flex;align-items:center;gap:10px}
+.eng-car-nav .arrow-btn{flex:none}
+.eng-car-count{margin-left:auto;font-size:.8rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
+@media (min-width:901px){
+.eng:not(.furn) .eng-col{display:flex!important;grid-template-columns:none!important;grid-template-rows:none!important;gap:10px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;flex:1 1 auto;height:auto!important;min-height:540px!important}
+.eng:not(.furn) .eng-col::-webkit-scrollbar{display:none}
+.eng:not(.furn) .eng-col .eng-t{flex:0 0 calc((100% - 10px)/2);grid-column:auto!important;grid-row:auto!important;scroll-snap-align:start}
+.eng:not(.furn) .eng-col .eng-t figcaption{font-size:.8rem;left:14px;bottom:14px;padding:6px 12px}
+}
+@media (max-width:900px){.eng-car-nav{display:none}}
+/* инженерные системы на 1024: фото сверху, ниже карточки 3×2 */
+@media (min-width:901px) and (max-width:1180px){
+.eng:not(.furn) .eng-grid{grid-template-columns:minmax(0,1fr)!important;row-gap:28px!important}
+.eng:not(.furn) .eng-grid>*{grid-column:1/-1!important}
+.eng:not(.furn) .eng-col{min-height:0!important;height:400px!important}
+.eng:not(.furn) .eng-col .eng-t{flex:0 0 calc((100% - 10px)/2)}
+.eng:not(.furn) .eng-grid .eng-list{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+}
+/* мебель и камень на 1024: видео 2×2 сверху, ниже карточки 2×2 */
+@media (min-width:901px) and (max-width:1180px){
+.furn .eng-grid{grid-template-columns:minmax(0,1fr)!important;row-gap:32px!important}
+.furn .eng-grid>*{grid-column:1/-1!important}
+.furn .eng-grid .eng-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+}
+/* «Дизайн-проект»: на всех разрешениях одно большое фото и квадратные превью снизу; все кадры одной пропорции — блок не скачет */
+.design2 .design-collage{display:block!important;aspect-ratio:auto!important;height:auto!important;min-height:0!important;overflow:visible!important}
+.design2 .design-collage>.photo.ph-img:nth-child(n){display:none!important;width:100%;height:auto!important;aspect-ratio:3/2!important;grid-row:auto!important;grid-column:auto!important;flex:none!important}
+.design2 .design-collage>.photo.ph-img.ds-on:nth-child(n){display:block!important}
+.design2 .design-collage .ds-thumbs{display:flex;gap:10px;margin-top:10px}
+.ds-thumbs button{width:80px;height:80px;flex:none;padding:0;border:1px solid var(--border-accent);border-radius:10px;background:#fff center/cover no-repeat;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
+.ds-thumbs button:hover{opacity:.9}
+.ds-thumbs button[aria-pressed="true"]{opacity:1;border-color:var(--bronze);box-shadow:0 0 0 1px var(--bronze)}
+.design2 .design-collage>.photo.ph-img.ds-draw:nth-child(n){background-size:contain!important;background-repeat:no-repeat!important;background-color:#fff!important}
+.design2 .design-collage+.hs-count,.design2>.hs-count{display:none!important}
+@media (min-width:1681px){.ds-thumbs button{width:96px;height:96px}.design2 .design-collage .ds-thumbs{gap:12px;margin-top:12px}}
+@media (max-width:900px){
+.design2 .design-collage{margin:22px 0 6px!important;padding:0!important}
+.design2 .design-collage>.photo.ph-img:nth-child(n){aspect-ratio:4/3!important}
+.ds-thumbs button{width:64px;height:64px}
+}
+/* инженерные системы и мебель на 1024: плашки просторнее, описание 15px */
+@media (min-width:901px) and (max-width:1180px){
+html body .eng .eng-grid .eng-item{padding:24px 26px!important}
+html body .eng .eng-grid .eng-item p{font-size:15px!important}
+}
+/* «Получите план»: «Что вы получите» в плашке */
+.final8 .fp-card{padding:22px 24px;margin:0 0 16px;border-radius:var(--r-card,14px);background-color:#1C1C1C;background-image:var(--card-glow);border:1px solid rgba(255,255,255,.085)}
+.final8 .fp-card .fp-cap{margin:0 0 12px}
+.final8 .fp-card .fp-list{margin:0}
+/*/lt1113c*/

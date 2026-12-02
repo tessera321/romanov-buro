@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<link rel="stylesheet" href="/.dave-work/fonts.css">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#181817}
+.c{position:relative;width:1200px;height:630px;font-family:'Wix Madefor Text',sans-serif;color:#F5F0E8}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,18,17,.96) 0%,rgba(18,18,17,.9) 42%,rgba(18,18,17,.45) 72%,rgba(18,18,17,.15) 100%)}
+.in{position:absolute;left:72px;top:64px;bottom:60px;width:700px;display:flex;flex-direction:column}
+.logo{height:60px;width:auto;align-self:flex-start}
+.k{margin-top:auto;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:#B5A18A;font-weight:500}
+.t{margin-top:18px;font-family:'Wix Madefor Display',sans-serif;font-weight:400;font-size:60px;line-height:1.08;letter-spacing:-.01em}
+.s{margin-top:22px;font-size:25px;line-height:1.35;color:#D9D1C4}
+.u{margin-top:34px;font-size:21px;color:#B5A18A;display:flex;gap:18px;align-items:center}
+.u i{display:block;width:44px;height:1px;background:#B5A18A}
+</style></head><body><div class="c"><div class="ph" id="ph"></div><div class="sh"></div>
+<div class="in"><img class="logo" src="/img/brand/logo-header.svg" alt=""><div class="k" id="k"></div><div class="t" id="t"></div><div class="s" id="s"></div><div class="u"><i></i>romanovbyuro.ru</div></div></div>
+<script>
+window.setOG=function(img,k,t,s){var nb=function(x){return x.replace(/(^|[\s ])(в|с|и|на|под|за|ЖК|по|до|без|\d+)\s/g,'$1$2 ').replace(/(^|[\s ])(в|с|и|на|под|за|ЖК|по|до|без|\d+)\s/g,'$1$2 ')};t=nb(t);s=nb(s);document.getElementById('k').textContent=k;document.getElementById('t').textContent=t;document.getElementById('s').textContent=s;
+return new Promise(function(r){var i=new Image();i.onload=i.onerror=function(){document.getElementById('ph').style.backgroundImage='url('+img+')';document.fonts.ready.then(function(){setTimeout(function(){r(i.naturalWidth)},250)})};i.src=img;});};
+</script>
+</body></html>

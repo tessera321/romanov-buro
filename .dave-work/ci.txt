@@ -1,0 +1,36 @@
+/* ----- Client notes toggle ----- */
+/* ----- COMPARE SLIDER ----- */
+/* ----- Compare slider: drag anywhere on the picture ----- */
+/* ----- COUNT-UP for proof numbers ----- */
+/* ----- FAQ ----- */
+/* ----- Header: compact on scroll, mobile drawer, scroll-spy ----- */
+/* ----- Horizontal strips: team arrows, swipe counters ----- */
+/* ----- MAP: objects by address (approximate coordinates, to be geocoded) ----- */
+/* ----- MARQUEE ----- */
+/* ----- Messenger pills ----- */
+/* ----- Mobile: secondary descriptions collapse into tap-to-open rows ----- */
+/* ----- Phone validation + success state ----- */
+/* ----- PORTFOLIO TABS (data-driven: add cases to this list) ----- */
+/* ----- QUIZ ----- */
+/* ----- Reveal: only items below the fold animate; page is complete at rest ----- */
+/* ----- REVIEWS: filter + arrows ----- */
+/* ----- Smooth scroll for data-scroll ----- */
+/* «60 человек»: 1024 — фото слева, имя/цитата/подпись справа, ниже 3 вертикальные карточки */
+/* «От заявки до ключей» — компактный степпер вместо крупных плиток */
+/* «Получите план»: «Что вы получите» в плашке */
+/* «Свой человек»: 1920 и 2560 — кадр выше, голова не режется */
+/* «Что сделали» — ровные строки с разделителями */
+/* 1024: текст описаний 16px → 15px на всех страницах */
+/* calculation screen */
+/* Contacts: replace with Vladimir's real handles */
+/* quiz final: phone + preferred channel, submitted to /api/lead.php by /js/lead.js */
+/* Rates — TO CONFIRM with client */
+/* Vladimir's tip for the current question */
+/* инженерные системы и мебель на 1024: плашки просторнее, описание 15px */
+/* инженерные системы на 1024: фото сверху, ниже карточки 3×2 */
+/* инженерные системы: карусель вместо коллажа */
+/* квиз: фото-варианты 3 + 1 */
+/* кейсы: факты вместо столбцов «по договору / по факту» */
+/* ключ JavaScript API Яндекс Карт; в кабинете разработчика ограничьте его доменами сайта */
+/* лид-магниты на 1024 — мокапы крупнее */
+/* мебель и камень на 1024: видео 2×2 сверху, ниже карточки 2×2 */

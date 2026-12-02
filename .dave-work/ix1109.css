@@ -1,0 +1,52 @@
+/*ix1109*/
+@media (min-width:901px){.ally-grid>.ally-photo,.final8-grid>.final8-photo{align-self:stretch!important;aspect-ratio:auto!important;height:auto!important;max-height:none!important;min-height:420px!important}}
+
+.r9v .r9-tabs{align-items:start!important}
+@media (min-width:981px){
+ .hero7-photo{top:var(--hdr-h,84px)!important}
+ .hero7-photo img{object-position:70% 0%!important}
+ .hero7-scrim{background:linear-gradient(90deg,rgba(22,22,22,.98) 0%,rgba(22,22,22,.96) 40%,rgba(22,22,22,.9) 50%,rgba(22,22,22,.68) 58%,rgba(22,22,22,.26) 67%,rgba(22,22,22,0) 76%),linear-gradient(0deg,rgba(28,28,28,.96) 0%,rgba(28,28,28,.5) 16%,rgba(28,28,28,0) 34%)!important}
+ .hero7 h1 .tone{color:rgba(245,240,232,.56)}
+}
+.portfolio .section-intro,.errors .section-intro,.standard .lead-p{max-width:none!important}
+.standard-head{margin-bottom:clamp(28px,3vw,44px)}
+.standard-head .lead-p{margin-bottom:0}
+@media (min-width:981px){
+ .standard .standard-aside .ctr{margin-top:28px!important;padding-top:0!important}
+ .standard .standard-aside .contract-btn{margin-top:0}
+}
+/* кейсы: факты вместо столбцов «по договору / по факту» */
+.pf-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:0;margin:18px 0 22px;border-top:1px solid var(--divider);border-bottom:1px solid var(--divider)}
+.pf-facts>div{padding:14px 18px 14px 0;min-width:0}
+.pf-facts>div+div{padding-left:18px;border-left:1px solid var(--divider)}
+.pf-facts small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px}
+.pf-facts b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(1.25rem,1.6vw,1.6rem);letter-spacing:-.02em;line-height:1.1;color:var(--text-primary);font-variant-numeric:lining-nums}
+/* «Что сделали» — ровные строки с разделителями */
+.pf-wl{gap:0 32px!important;border-top:1px solid var(--divider)}
+.pf-wl li{padding:9px 0 9px 18px!important;border-bottom:1px solid var(--divider);line-height:1.45!important;align-self:stretch}
+.pf-wl li::before{top:calc(9px + .725em - 3px)!important;width:6px;height:6px}
+.pf-wl li:first-child{grid-column:1/-1}
+/* «От заявки до ключей» — компактный степпер вместо крупных плиток */
+@media (min-width:901px){
+ .r9v .r9-tabs{gap:0 18px;margin:0 0 22px}
+ .r9v .r9-tab{display:block;padding:14px 0 0;background:none!important;border:0;border-top:2px solid rgba(245,240,232,.14);border-radius:0;text-align:left;color:var(--text-secondary)}
+ .r9v .r9-tab i{display:inline;font-size:.86rem;margin-right:6px}
+ .r9v .r9-tab b{display:inline;font-size:.95rem}
+ .r9v .r9-tab small{display:block;margin-top:4px;font-size:.78rem}
+ .r9v .r9-tab:hover{border-color:rgba(181,161,138,.55)}
+ .r9v .r9-tab[aria-selected="true"]{background:none!important;border-color:var(--bronze);border-top-color:var(--bronze)}
+ .r9v .r9-tab[aria-selected="true"] b{color:var(--bronze)}
+}
+/* квиз: фото-варианты 3 + 1 */
+@media (min-width:901px){#quizStart .quiz-options.qz-photo{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* «Моя роль» и «Получите план»: заголовок сверху, ниже фото слева и текст справа на одном уровне */
+.sec-head{margin-bottom:clamp(28px,3.4vw,52px)}
+.sec-head h2{margin-bottom:16px}
+.sec-head .lead-p{margin:0}
+.ally-grid,.final8-grid{align-items:stretch!important}
+.ally-grid>div:nth-child(2) .ally-rows{margin-top:0}
+.ally-photo,.final8-photo{min-height:0!important;height:100%}
+@media (max-width:900px){.ally-photo{min-height:260px!important}.final8-photo{aspect-ratio:4/5;max-height:460px;height:auto}}
+.final8 .sec-head h2{max-width:24ch}
+.final8-grid .fp-cap{margin-top:0}
+/*/ix1109*/

@@ -1,0 +1,50 @@
+{
+ "b1": {
+  "url": "/obekty/gostevoy-dom-so-spa/",
+  "img": "b1",
+  "crumb": "Гостевой дом со SPA",
+  "card_sub": "110 м² · Папушево-парк",
+  "card_chips": [
+   "Хаммам и сауна",
+   "Блок для персонала"
+  ],
+  "tag": "Дом · гостевой дом со SPA",
+  "file": "case-dom-spa.html"
+ },
+ "edem": {
+  "url": "/obekty/dom-v-edeme/",
+  "img": "edem",
+  "crumb": "Дом в «Эдеме»",
+  "card_sub": "436 м² · Папушево-парк",
+  "card_chips": [
+   "В работе",
+   "Потолки до 4,2 м"
+  ],
+  "tag": "Дом · в работе",
+  "file": "case-dom-edem.html"
+ },
+ "b7": {
+  "url": "/obekty/gostevoy-dom-s-terrasoy/",
+  "img": "b7",
+  "crumb": "Гостевой дом с террасой",
+  "card_sub": "63,6 м² · Папушево-парк",
+  "card_chips": [
+   "Камин и мангал",
+   "Laminam 3×1 м"
+  ],
+  "tag": "Дом · гостевой дом",
+  "file": "case-dom-terrasa.html"
+ },
+ "chekhov": {
+  "url": "/obekty/dom-v-chehove/",
+  "img": "chekhov",
+  "crumb": "Дом в Чехове",
+  "card_sub": "270 м² · Чехов",
+  "card_chips": [
+   "Инженерия",
+   "2 газовых котла"
+  ],
+  "tag": "Дом · инженерия",
+  "file": "case-dom-chekhov.html"
+ }
+}
