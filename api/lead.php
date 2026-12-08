@@ -33,7 +33,7 @@ else {
 if ($spam !== '') {
     $priv = is_dir(dirname(__DIR__) . '/private') ? dirname(__DIR__) . '/private' : dirname(__DIR__, 2) . '/private';
     $ipS = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '')[0];
-    @file_put_contents("$priv/spam.log", date('c') . " [$spam] ip=" . substr($ipS, 0, 64) . ' ' . mb_substr($raw, 0, 1500) . "\n", FILE_APPEND | LOCK_EX);
+    @file_put_contents("$priv/spam.log", date('c') . " [$spam] ip=" . substr($ipS, 0, 64) . ' ua=' . mb_substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 200) . ' ' . mb_substr($raw, 0, 1500) . "\n", FILE_APPEND | LOCK_EX);
     echo '{"ok":true}'; exit;
 }
 
@@ -145,7 +145,9 @@ foreach ($meta as $m) $lines[] = $m;
 $text = implode("\n", $lines);
 
 // Журнал — заявка не потеряется, даже если Telegram недоступен
-$row = [date('c'), $phone, $clean($d['channel'] ?? '', 30), $clean($d['url'] ?? '', 300), json_encode($d, JSON_UNESCAPED_UNICODE)];
+// Последние колонки — откуда пришла заявка (адрес, браузер, язык, переход): видны только в журнале на сервере
+$row = [date('c'), $phone, $clean($d['channel'] ?? '', 30), $clean($d['url'] ?? '', 300), json_encode($d, JSON_UNESCAPED_UNICODE),
+    $ip, $clean($_SERVER['HTTP_USER_AGENT'] ?? '', 300), $clean($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '', 60), $clean($_SERVER['HTTP_REFERER'] ?? '', 300)];
 $fh = fopen("$private/leads.csv", 'a');
 if ($fh) { flock($fh, LOCK_EX); fputcsv($fh, $row); flock($fh, LOCK_UN); fclose($fh); }
 
