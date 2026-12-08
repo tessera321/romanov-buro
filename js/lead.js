@@ -49,7 +49,7 @@
     capState = 'loading';
     window.rbCaptchaReady = function () { capState = 'ready'; capWaiters.splice(0).forEach(function (f) { f(); }); };
     var s = document.createElement('script');
-    s.src = 'https://smartcaptcha.cloud.yandexcloud.net/captcha.js?render=onload&onload=rbCaptchaReady';
+    s.src = 'https://smartcaptcha.yandexcloud.net/captcha.js?render=onload&onload=rbCaptchaReady';
     s.async = true;
     s.onerror = function () { capState = 'failed'; capWaiters.splice(0).forEach(function (f) { f(); }); };
     document.head.appendChild(s);

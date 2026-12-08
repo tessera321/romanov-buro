@@ -47,7 +47,7 @@ if ($spam === '' && $capKey !== '') {
         else $spam = 'нет капчи';
     } else {
         $ipC = trim(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '')[0]);
-        $ch = curl_init('https://smartcaptcha.cloud.yandexcloud.net/validate');
+        $ch = curl_init('https://smartcaptcha.yandexcloud.net/validate');
         curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 5,
             CURLOPT_POSTFIELDS => http_build_query(['secret' => $capKey, 'token' => mb_substr($tok, 0, 2000), 'ip' => $ipC])]);
         $resp = curl_exec($ch);
