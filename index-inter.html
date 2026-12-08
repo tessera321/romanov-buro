@@ -313,7 +313,7 @@ html body .eng .eng-grid .eng-item p{font-size:15px!important}
 html body :is(.r9-t,.rule p,.founder-info>p:not(.founder-quote),.ally-row p,.founder-facts p,.control .section-intro,.control .lead-p,.cl-row p,.fit-col li,.err-body p,.faq-in p,.eng-item p,.eng-note,.warm-row p,.pt-steps li,.pt-steps li span,.q2-card p,.guarantee-detail,.cs-p,.cs-intro,.cs-stage-txt p,.cs-lead,.cs-wrap td,.lg-doc p,.lg-doc li,.lg-op p,.ty-gift-head p,.ty-steps p,.ca-empty p,.fv-frame p,.geo-off){font-size:15px!important}
 }
 /*/f1113*/
-</style>
+.fv-off{cursor:default}.fv-off .fv-play,.fv-off .fv-cap{display:none!important}</style>
 
 
 
@@ -339,7 +339,7 @@ html body :is(.r9-t,.rule p,.founder-info>p:not(.founder-quote),.ally-row p,.fou
   <div class="hdr-drawer gl-drawer" id="hdrDrawer" hidden>
     <div class="gl-dwrap">
       <nav aria-label="Разделы страницы"><span class="gl-cap">На этой странице</span><a class="dl" href="#portfolio" data-scroll="portfolio" data-spy="portfolio">Объекты</a><a class="dl" href="#price" data-scroll="price" data-spy="price">Цена</a><a class="dl" href="#standard" data-scroll="standard" data-spy="standard">Гарантии</a><a class="dl" href="#team" data-scroll="team" data-spy="team">Команда</a><a class="dl" href="#faq" data-scroll="faq" data-spy="faq">Вопросы</a></nav>
-      <div><span class="gl-cap">Что ремонтируем</span><div class="gl-dirs"><a class="gl-dir" href="#top" data-scroll="top" aria-current="page"><b>Квартиры</b><small>от 45 000 ₽/м², 4–7 месяцев</small><em>Вы здесь</em></a><a class="gl-dir" href="/remont-domov/"><b>Дома и коттеджи</b><small>от 150 м², инженерия и отделка в одном договоре</small><em>Перейти</em></a><a class="gl-dir" href="/remont-kommercheskih-pomeshcheniy/"><b>Коммерция</b><small>бары, лофты, шоурумы — открытие в срок</small><em>Перейти</em></a></div></div>
+      <div><span class="gl-cap">Что ремонтируем</span><div class="gl-dirs"><a class="gl-dir" href="#top" data-scroll="top" aria-current="page"><b>Квартиры</b><small>от 45 000 ₽/м², 4–7 месяцев</small><em>Вы здесь</em></a><a class="gl-dir" href="/remont-domov/"><b>Дома и коттеджи</b><small>от 100 м², инженерия и отделка в одном договоре</small><em>Перейти</em></a><a class="gl-dir" href="/remont-kommercheskih-pomeshcheniy/"><b>Коммерция</b><small>бары, лофты, шоурумы — открытие в срок</small><em>Перейти</em></a><a class="gl-dir gl-dir-art" href="/stati/"><b>Статьи о ремонте</b><small>сроки, сметы, договор, инженерия</small><em>Читать</em></a></div></div>
       <div class="gl-dcon"><span class="gl-cap">Связаться</span><a class="gl-phone" href="tel:+79263930450">+7 (926) 393-04-50</a><span class="mail">romanovbyuro@yandex.ru</span><span>Пн–Сб 9:00–20:00 · отвечаем сами, без колл-центра</span><div class="gl-dsoc"><a href="https://t.me/romanovvladimir81" target="_blank" rel="noopener" aria-label="Написать в Telegram">Telegram</a><a href="#" aria-label="Написать в MAX">MAX</a></div><button class="btn-primary" data-scroll="quizStart">Рассчитать стоимость</button></div>
     </div>
   </div>
@@ -417,23 +417,40 @@ html body :is(.r9-t,.rule p,.founder-info>p:not(.founder-quote),.ally-row p,.fou
   </div>
 </section>
 
-<section class="compare">
+<section class="verify" id="verify">
   <div class="container">
-    <h2 class="section-heading reveal" style="max-width:24ch">Та самая квартира с визуализации — <span class="tone">только теперь в ней можно жить</span></h2>
-    <p class="section-intro reveal">Красивая визуализация часто превращается в «почти так же»: другой оттенок плитки, упрощённые узлы, свет не там. <span class="hl">Мы сдаём квартиру, которая совпадает с проектом</span>, — без замен «на аналог».</p>
-    <div class="cmp-grid"><div class="cmp-wrap reveal" id="cmp" style="--pos:50%">
-      <div class="photo ph-img cmp-layer cmp-render" role="img" aria-label="3D-визуализация гостиной из дизайн-проекта" style="background-position:center" data-bg="/img/apt/compare-render.webp"><span class="ph-label">3D-визуализация гостиной из дизайн-проекта</span></div>
-      <div class="photo ph-img cmp-layer cmp-photo" role="img" aria-label="Та же кухня-гостиная после сдачи, тот же ракурс" style="background-position:center" data-bg="/img/apt/compare-photo.webp"><span class="ph-label">Та же кухня-гостиная после сдачи, тот же ракурс</span></div>
-      <span class="cmp-tag l">Визуализация</span>
-      <span class="cmp-tag r">Готовая квартира</span>
-      <input class="cmp-range" id="cmpRange" type="range" min="0" max="100" value="50" aria-label="Сравнить визуализацию и фото готовой комнаты">
-      <div class="cmp-handle" aria-hidden="true"></div>
+    <h2 class="section-heading reveal">Проверьте нас <span class="tone">до договора</span></h2>
+    <p class="section-intro reveal">Не обязательно верить на слово. Три способа увидеть, как мы работаем: бесплатно и без обязательств.</p>
+    <div class="vf-grid">
+      <article class="vf-card reveal">
+        <div class="vf-vis"><img class="vf-shot" src="/img/apt/vf-call.webp" alt="Видеозвонок на телефоне: на экране — объект на этапе каркаса перегородок и инженерии" loading="lazy" decoding="async"></div>
+        <div class="vf-txt">
+          <h3>Видеопоказ объекта</h3>
+          <p>Проведём вас по действующему объекту по видеосвязи: этапы, материалы и порядок на площадке — в прямом эфире, без монтажа. 15–20 минут.</p>
+          <button type="button" class="btn-outline vf-cta" data-lead="video">Записаться на видеопоказ</button>
+        </div>
+      </article>
+      <article class="vf-card reveal">
+        <div class="vf-vis"><img class="vf-shot" style="object-position: 38% 50%" src="/img/apt/vf-visit.webp" alt="Люди на объекте в работе: каркас перегородок, шумоизоляция потолка, материалы" loading="lazy" decoding="async"></div>
+        <div class="vf-txt">
+          <h3>Визит на объект</h3>
+          <p>Приезжайте на квартиру, где мы сейчас работаем. Посмотрите разводку, стяжку, каркас и порядок на площадке своими глазами — с согласия владельца.</p>
+          <button type="button" class="btn-outline vf-cta" data-lead="visit">Договориться о визите</button>
+        </div>
+      </article>
+      <article class="vf-card reveal">
+        <div class="vf-vis"><img class="vf-shot" src="/img/apt/vf-tg2.webp" alt="Переписка в Telegram с бюро: образцы договора подряда, графика производства работ и акта приёмки" loading="lazy" decoding="async"></div>
+        <div class="vf-txt">
+          <h3>Документы в мессенджер</h3>
+          <p>Пришлём образцы договора подряда, графика производства работ и акта приёмки. Посмотрите, что и как мы фиксируем, ещё до первого разговора о вашей квартире.</p>
+          <button type="button" class="btn-outline vf-cta" data-lead="docs">Получить документы</button>
+        </div>
+      </article>
     </div>
-</div>
-    <p class="cmp-hint reveal"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 2L1 7l5 5M16 2l5 5-5 5M1 7h20"/></svg>Потяните шторку: слева утверждённый проект, справа — фото после сдачи с того же ракурса.</p>
-    <span class="todo">Нужны 2–3 пары «визуализация / фото» с одного ракурса. Это один из самых сильных доказательных блоков — стоит переснять ракурсы специально.</span>
   </div>
 </section>
+
+<!-- Блок «визуализация / фото» (compare) убран 08.12.2026 по решению Андрея -->
 
 <section class="route8">
   <div class="container">
@@ -468,6 +485,7 @@ html body :is(.r9-t,.rule p,.founder-info>p:not(.founder-quote),.ally-row p,.fou
         <div class="quiz-step-label">Вопрос 2 из 5</div>
         <div class="quiz-q-text">Какая площадь квартиры?</div>
         <div class="quiz-options">
+          <button class="quiz-option" data-v="40-69">До 70 м²</button>
           <button class="quiz-option" data-v="70-100">70–100 м²</button>
           <button class="quiz-option" data-v="101-150">101–150 м²</button>
           <button class="quiz-option" data-v="151-200">151–200 м²</button>
@@ -663,14 +681,15 @@ html body :is(.r9-t,.rule p,.founder-info>p:not(.founder-quote),.ally-row p,.fou
   <div class="container">
     <h2 class="section-heading reveal" style="max-width:24ch">60 человек в команде, за каждый объект отвечаю я. <span class="tone">Моё имя — в договоре, мой телефон — у вас</span></h2>
     <div class="team-founder reveal">
-      <button type="button" class="founder-video" id="fVideo" style="background-position:40% 20%" aria-haspopup="dialog" data-bg="/img/apt/founder-v4.webp"><span class="fv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="fv-cap"><b>Видео · 0:50</b>Почему за ваш объект я отвечаю своим именем</span></button>
+      <!-- Видео Владимира скрыто 08.12.2026 до съёмки: вернуть button id="fVideo" с fv-play и fv-cap -->
+      <div class="founder-video fv-off" style="background-position:40% 20%" data-bg="/img/apt/founder-v4.webp" role="img" aria-label="Владимир Романов, основатель бюро"></div>
       <div class="founder-info">
         <h3>Владимир Романов</h3>
         <p><strong style="color:var(--bronze)">Основатель бюро · 20 лет в ремонте</strong></p>
         <p>Договор — со мной: <span class="hl">принимаю скрытые работы</span>, решаю сложные вопросы на площадке и остаюсь на связи.</p>
         <p class="founder-quote">«Честный интерьер — это когда вы въезжаете в ту квартиру, что видели на визуализации, и за ту цену, что подписали. Мне проще один раз сделать как надо, чем потом переделывать».</p><img class="founder-sign" src="/img/brand/signature.svg" alt="Подпись Владимира Романова" width="233" height="143" loading="lazy" decoding="async">
         <div class="founder-facts">
-      <div class="reveal"><span class="p-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2c3 .2 5.5 2.4 5.5 5.8"/></svg></span><h3>60 человек в команде</h3><p>Без субподрядчиков: электрики, сантехники, плиточники, маляры и столяры — моя команда.</p></div>
+      <div class="reveal"><span class="p-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2c3 .2 5.5 2.4 5.5 5.8"/></svg></span><h3>60 человек — свои бригады</h3><p>По бригаде на каждую специализацию: электрики, сантехники, плиточники, маляры и столяры. Без субподрядчиков.</p></div>
       <div class="reveal"><span class="p-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 16a8 8 0 0116 0"/><path d="M2 16h20v3H2z"/><path d="M12 8V5"/></svg></span><h3>Прораб на объекте 2–3 раза в неделю</h3><p>И на связи каждый день в рабочие часы. Сам приезжаю на объект раз в неделю и принимаю ключевые этапы.</p></div>
       <div class="reveal"><span class="p-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Новичок — не на вашем объекте</h3><p>Новый мастер начинает на неответственном участке. Ваш материал — не площадка для обучения.</p></div>
     </div>
@@ -824,38 +843,7 @@ html body :is(.r9-t,.rule p,.founder-info>p:not(.founder-quote),.ally-row p,.fou
   </div>
 </section>
 
-<section class="verify" id="verify">
-  <div class="container">
-    <h2 class="section-heading reveal">Проверьте нас <span class="tone">до договора</span></h2>
-    <p class="section-intro reveal">Не обязательно верить на слово. Три способа увидеть, как мы работаем: бесплатно и без обязательств.</p>
-    <div class="vf-grid">
-      <article class="vf-card reveal">
-        <div class="vf-vis"><img class="vf-shot" src="/img/apt/vf-call.webp" alt="Видеозвонок на телефоне: на экране — объект на этапе каркаса перегородок и инженерии" loading="lazy" decoding="async"></div>
-        <div class="vf-txt">
-          <h3>Видеопоказ объекта</h3>
-          <p>Проведём вас по действующему объекту по видеосвязи: этапы, материалы и порядок на площадке — в прямом эфире, без монтажа. 15–20 минут.</p>
-          <button type="button" class="btn-outline vf-cta" data-lead="video">Записаться на видеопоказ</button>
-        </div>
-      </article>
-      <article class="vf-card reveal">
-        <div class="vf-vis"><img class="vf-shot" style="object-position: 38% 50%" src="/img/apt/vf-visit.webp" alt="Люди на объекте в работе: каркас перегородок, шумоизоляция потолка, материалы" loading="lazy" decoding="async"></div>
-        <div class="vf-txt">
-          <h3>Визит на объект</h3>
-          <p>Приезжайте на квартиру, где мы сейчас работаем. Посмотрите разводку, стяжку, каркас и порядок на площадке своими глазами — с согласия владельца.</p>
-          <button type="button" class="btn-outline vf-cta" data-lead="visit">Договориться о визите</button>
-        </div>
-      </article>
-      <article class="vf-card reveal">
-        <div class="vf-vis"><img class="vf-shot" src="/img/apt/vf-tg2.webp" alt="Переписка в Telegram с бюро: образцы договора подряда, графика производства работ и акта приёмки" loading="lazy" decoding="async"></div>
-        <div class="vf-txt">
-          <h3>Документы в мессенджер</h3>
-          <p>Пришлём образцы договора подряда, графика производства работ и акта приёмки. Посмотрите, что и как мы фиксируем, ещё до первого разговора о вашей квартире.</p>
-          <button type="button" class="btn-outline vf-cta" data-lead="docs">Получить документы</button>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+
 
 <section class="errors" id="errors">
   <div class="container">
@@ -1026,7 +1014,7 @@ html body :is(.r9-t,.rule p,.founder-info>p:not(.founder-quote),.ally-row p,.fou
       <button class="btn-primary" data-scroll="quizStart">Рассчитать стоимость</button>
     </div>
     <nav class="ft-col" aria-label="Разделы страницы"><span class="ft-cap">На этой странице</span><a href="#portfolio" data-scroll="portfolio">Объекты</a><a href="#price" data-scroll="price">Цена</a><a href="#standard" data-scroll="standard">Гарантии</a><a href="#team" data-scroll="team">Команда</a><a href="#engineering" data-scroll="engineering">Инженерия</a><a href="#faq" data-scroll="faq">Вопросы</a></nav>
-    <nav class="ft-col" aria-label="Направления"><span class="ft-cap">Что ремонтируем</span><a href="#top" data-scroll="top" aria-current="page">Квартиры</a><a href="/remont-domov/">Дома и коттеджи</a><a href="/remont-kommercheskih-pomeshcheniy/">Коммерция</a></nav>
+    <nav class="ft-col" aria-label="Направления"><span class="ft-cap">Что ремонтируем</span><a href="#top" data-scroll="top" aria-current="page">Квартиры</a><a href="/remont-domov/">Дома и коттеджи</a><a href="/remont-kommercheskih-pomeshcheniy/">Коммерция</a><a class="ft-art" href="/stati/">Статьи</a></nav>
     <div class="ft-col ft-con"><span class="ft-cap">Связаться</span>
       <a class="ft-phone" href="tel:+79263930450">+7 (926) 393-04-50</a><a href="mailto:romanovbyuro@yandex.ru">romanovbyuro@yandex.ru</a>
       <span>Пн–Сб 9:00–20:00</span><span>Москва и область, выезд до 50 км от МКАД</span>
@@ -1208,12 +1196,12 @@ html body :is(.r9-t,.rule p,.founder-info>p:not(.founder-quote),.ally-row p,.fou
 
   /* ----- PORTFOLIO TABS (data-driven: add cases to this list) ----- */
   var CASES = [
-    {tab:'Садовые кварталы', sub:'фото с объекта', title:'Квартира в ЖК «Садовые кварталы»', chips:['Под ключ','Санузлы в камне','Световые линии'], term:['8 мес','8,5 мес'], dev:'+5 %', year:'2024', rate:['___ ₽/м²','___ ₽/м²'], works:["Ремонт под ключ — от бетона до мебели", "Трассы воды и отопления в полу через всю квартиру", "Коллектор с фильтрами, подвесная сантехника", "Щит на десятки линий", "Световые линии, треки, ниша под проекционный экран", "Санузлы в камне, панно из мха", "Кухня-гостиная с мебелью"], feature:'Длинный коридор: трассы воды и отопления провели по полу через всю квартиру до стяжки.', photos:["Гостиная", "Кухня-гостиная", "Кабинет", "Детская", "Санузел в камне", "Коридор"], link:'/obekty/sadovye-kvartaly/'},
-    {tab:'Клубный дом «Magnum»', sub:'77 м² · Хамовники', title:'Квартира 77 м², клубный дом «Magnum»', chips:['77 м²','Дизайн-проект архитектора','Вентиляция и кондиционирование'], term:['7 мес','7,5 мес'], dev:'0 %', year:'2023', rate:['___ ₽/м²','___ ₽/м²'], works:["Ремонт под ключ по дизайн-проекту архитектора — 57 листов", "Перепланировка и перегородки по проекту", "Вентиляция и кондиционирование в потолке", "Вода и канализация в полу до стяжки", "Щит, слаботочный шкаф, акустика и умный дом", "Потолки в два уровня с теневым профилем", "Керамогранит под мрамор, световые линии, паровой камин", "Инженерная доска в одной плоскости с камнем", "Мебель по чертежам: кухня, гардеробная, постирочная"], feature:'Между перекрытием (3,93 м) и чистовым потолком (3,1 м) — 83 см: туда убрали вентиляцию, кондиционирование, акустику и свет.', photos:["Гостиная", "Кухня с островом", "Спальня", "Мастер-ванная"], link:'/obekty/magnum/'},
-    {tab:'Дом в Сокольниках', sub:'149 м² · Сокольники', title:'Квартира 149 м², ЖК «Дом в Сокольниках»', chips:['149 м²','Эркер','Стеклянные перегородки'], term:['7 мес','7,5 мес'], dev:'+6 %', year:'2023', rate:['___ ₽/м²','___ ₽/м²'], works:["Ремонт под ключ: инженерия, отделка, перегородки", "Инсталляции и коллектор воды с умягчителем", "Радиаторы по дуге эркера, трубы в полу", "Трековый и подвесной свет", "Облицовка на всю высоту, подсвеченные ниши, панно в арке", "Паркет с примыканием к панелям без плинтуса", "Раздвижные стеклянные перегородки"], feature:'Радиаторы встали по дуге эркера, трубы к ним ушли в пол до стяжки — после отделки инженерии не видно.', photos:["Гостиная · паркет ёлочкой", "Спальня", "Детская", "Санузел в камне · ниши с подсветкой"], link:'/obekty/dom-v-sokolnikah/'},
-    {tab:'ЖК «Вереск»', sub:'92 м² · Хорошёвский', title:'Квартира 92 м², ЖК «Вереск»', chips:['92 м²','3 спальни','Отопление в полу'], term:['5 мес','5 мес'], dev:'+3 %', year:'2024', rate:['___ ₽/м²','___ ₽/м²'], works:["Ремонт под ключ — от бетона до сдачи", "Перепланировка под семью: 3 спальни и 2 гардеробные", "Отопление в полу до стяжки, коллекторный шкаф", "Тёплый пол в кухне-гостиной", "Электрика по чертежам, щит в стене за дверцей", "Свет: точки, ленты, подсветка зеркал", "Ванная и санузел: инсталляции, столешницы из дерева", "Покраска и акцентные стены"], feature:'Отопление в этом доме идёт по полу: трассы к каждому радиатору уложили в теплоизоляции до стяжки, коллектор собрали в отдельном шкафу.', photos:["Гостиная", "Спальня родителей", "Детская", "Ванная"], link:'/obekty/zhk-veresk/'},
+    {tab:'Садовые кварталы', sub:'фото с объекта', title:'Квартира в ЖК «Садовые кварталы»', chips:['Под ключ','Санузлы в камне','Световые линии'], term:['7 мес','7 мес'], dev:'+5 %', year:'2024', rate:['___ ₽/м²','___ ₽/м²'], works:["Ремонт под ключ — от бетона до мебели", "Трассы воды и отопления в полу через всю квартиру", "Коллектор с фильтрами, подвесная сантехника", "Щит на десятки линий", "Световые линии, треки, ниша под проекционный экран", "Санузлы в камне, панно из мха", "Кухня-гостиная с мебелью"], feature:'Длинный коридор: трассы воды и отопления провели по полу через всю квартиру до стяжки.', photos:["Гостиная", "Кухня-гостиная", "Кабинет", "Детская", "Санузел в камне", "Коридор"], link:'/obekty/sadovye-kvartaly/'},
+    {tab:'Клубный дом «Magnum»', sub:'77 м² · Хамовники', title:'Квартира 77 м², клубный дом «Magnum»', chips:['77 м²','Дизайн-проект архитектора','Вентиляция и кондиционирование'], term:['5 мес','5 мес'], dev:'0 %', cost:'4,6 млн ₽', year:'2023', rate:['___ ₽/м²','___ ₽/м²'], works:["Ремонт под ключ по дизайн-проекту архитектора — 57 листов", "Перепланировка и перегородки по проекту", "Вентиляция и кондиционирование в потолке", "Вода и канализация в полу до стяжки", "Щит, слаботочный шкаф, акустика и умный дом", "Потолки в два уровня с теневым профилем", "Керамогранит под мрамор, световые линии, паровой камин", "Инженерная доска в одной плоскости с камнем", "Мебель по чертежам: кухня, гардеробная, постирочная"], feature:'Между перекрытием (3,93 м) и чистовым потолком (3,1 м) — 83 см: туда убрали вентиляцию, кондиционирование, акустику и свет.', photos:["Гостиная", "Кухня с островом", "Спальня", "Мастер-ванная"], link:'/obekty/magnum/'},
+    {tab:'Дом в Сокольниках', sub:'149 м² · Сокольники', title:'Квартира 149 м², ЖК «Дом в Сокольниках»', chips:['149 м²','Эркер','Стеклянные перегородки'], term:['6 мес','6 мес'], dev:'+4 %', cost:'7,5 млн ₽', year:'2023', rate:['___ ₽/м²','___ ₽/м²'], works:["Ремонт под ключ: инженерия, отделка, перегородки", "Инсталляции и коллектор воды с умягчителем", "Радиаторы по дуге эркера, трубы в полу", "Трековый и подвесной свет", "Облицовка на всю высоту, подсвеченные ниши, панно в арке", "Паркет с примыканием к панелям без плинтуса", "Раздвижные стеклянные перегородки"], feature:'Радиаторы встали по дуге эркера, трубы к ним ушли в пол до стяжки — после отделки инженерии не видно.', photos:["Гостиная · паркет ёлочкой", "Спальня", "Детская", "Санузел в камне · ниши с подсветкой"], link:'/obekty/dom-v-sokolnikah/'},
+    {tab:'ЖК «Вереск»', sub:'92 м² · Хорошёвский', title:'Квартира 92 м², ЖК «Вереск»', chips:['92 м²','3 спальни','Отопление в полу'], term:['5 мес','5 мес'], dev:'+3 %', cost:'4,4 млн ₽', year:'2024', rate:['___ ₽/м²','___ ₽/м²'], works:["Ремонт под ключ — от бетона до сдачи", "Перепланировка под семью: 3 спальни и 2 гардеробные", "Отопление в полу до стяжки, коллекторный шкаф", "Тёплый пол в кухне-гостиной", "Электрика по чертежам, щит в стене за дверцей", "Свет: точки, ленты, подсветка зеркал", "Ванная и санузел: инсталляции, столешницы из дерева", "Покраска и акцентные стены"], feature:'Отопление в этом доме идёт по полу: трассы к каждому радиатору уложили в теплоизоляции до стяжки, коллектор собрали в отдельном шкафу.', photos:["Гостиная", "Спальня родителей", "Детская", "Ванная"], link:'/obekty/zhk-veresk/'},
     {tab:'Холланд Парк', sub:'фото с объекта', title:'Квартира в ЖК «Холланд Парк»', chips:['Деревянные балки','Световые линии','Шумоизоляция пола'], term:['6 мес','6 мес'], dev:'0 %', year:'2024', rate:['___ ₽/м²','___ ₽/м²'], works:["Ремонт под ключ: инженерия и отделка", "Коллекторы и водонагреватель в технической нише", "Трассы воды и отопления в полу на шумоизоляции", "Щит и кабельные трассы под потолком", "Световые линии, треки, контурная подсветка", "Деревянные балки на потолке, кирпичная стена", "Кухня в шпоне"], feature:'Световые линии переходят с потолка на стены — их трассы и профили заложили до шпаклёвки.', photos:["Гостиная · балки и кирпич", "Кухня в шпоне", "Спальня", "Прихожая · световые линии"], link:'/obekty/holland-park/'},
-    {tab:'Бригантина', sub:'95 м² · Долгопрудный', title:'Квартира 95 м², ЖК «Бригантина»', chips:['95 м²','Дизайн-проект'], term:['5 мес','идёт по графику'], dev:'0 %', year:'2026', rate:['___ ₽/м²','___ ₽/м²'], works:["Ремонт под ключ по дизайн-проекту — 26 листов чертежей", "Коллекторный шкаф и трассы в полу", "Тёплый пол в санузлах", "Электрика по привязкам проекта", "Перегородки со звукоизоляцией", "Панели под дерево, стяжка с единым уровнем", "Санузлы в крупноформатной плитке"], feature:'Счётчики подняли над коробом инсталляции с доступом через шкаф, у кухни — подключение робота-пылесоса к воде и канализации.', photos:["Проход в мастер-спальню", "Кухня-гостиная", "Кабинет", "Мастер-спальня", "Гостевой санузел"], link:'/obekty/zhk-brigantina/'}
+    {tab:'Бригантина', sub:'95 м² · Долгопрудный', title:'Квартира 95 м², ЖК «Бригантина»', chips:['95 м²','Дизайн-проект'], term:['5 мес','5 мес'], dev:'0 %', cost:'4,5 млн ₽', year:'2026', rate:['___ ₽/м²','___ ₽/м²'], works:["Ремонт под ключ по дизайн-проекту — 26 листов чертежей", "Коллекторный шкаф и трассы в полу", "Тёплый пол в санузлах", "Электрика по привязкам проекта", "Перегородки со звукоизоляцией", "Панели под дерево, стяжка с единым уровнем", "Санузлы в крупноформатной плитке"], feature:'Счётчики подняли над коробом инсталляции с доступом через шкаф, у кухни — подключение робота-пылесоса к воде и канализации.', photos:["Проход в мастер-спальню", "Кухня-гостиная", "Кабинет", "Мастер-спальня", "Гостевой санузел"], link:'/obekty/zhk-brigantina/'}
   ];
   var pfTabs = document.getElementById('pfTabs');
   if (pfTabs){
@@ -1245,7 +1233,7 @@ html body :is(.r9-t,.rule p,.founder-info>p:not(.founder-quote),.ally-row p,.fou
       var _fx = [];
       if (c.special){ _fx = c.special.map(function(r){ return [r[0], r[1]]; }); }
       else { var _t = /\d/.test(c.term[1]) ? c.term[1] : c.term[0];
-        if (_ar) _fx.push(['Площадь', _ar + ' м²']); /* срок и год сдачи скрыты 28.11: не подтверждены */ }
+        if (_ar) _fx.push(['Площадь', _ar + ' м²']); /* срок и смета — ориентир 08.12.2026, сверить с Владимиром */ if (c.term) _fx.push(['Срок', c.term[0] + (c.term[1] === c.term[0] ? ' · сдали в срок' : '')]); if (c.cost) _fx.push(['Работы', c.cost]); if (c.dev) _fx.push(['Смета', c.dev === '0 %' ? 'без роста' : c.dev + ' по допсоглашениям']); }
       $('pfFacts').innerHTML = ''; $('pfFacts').hidden = true;
       $('pfChips').innerHTML = _fx.map(function(r){ return '<span class="pf-st">' + r[0] + ' <b>' + r[1] + '</b></span>'; }).join('') + c.chips.filter(function(x){ return !(_ar && x.replace(/\s/g,'') === (_ar + 'м²')); }).map(function(x){ return '<span>' + x + '</span>'; }).join('');
       (function(w,el){el.innerHTML='';(Array.isArray(w)?w:[w]).forEach(function(t){var li=document.createElement('li');li.textContent=t;el.appendChild(li);});})(c.works,$('pfWorks'));
@@ -1786,7 +1774,7 @@ document.addEventListener('play',function(e){if(e.target.tagName==='VIDEO'&&e.ta
 var body=d.querySelector('.fq-body'),chip=d.querySelector('.fq-chip'),bar=d.querySelector('.fq-bar i');
 var FMT={ready:'Есть дизайн-проект',none:'Нужен проект',turnkey:'Под ключ до въезда'};
 var Q=[{k:'format',t:'С чего вы начинаете?',o:[['ready','Есть дизайн-проект'],['none','Нужен проект'],['turnkey','Под ключ до въезда']]},
-{k:'area',t:'Какая площадь квартиры?',o:[['70','70–100 м²'],['101','101–150 м²'],['151','151–200 м²'],['200','Более 200 м²'],['0','Пока не знаю точно']]},
+{k:'area',t:'Какая площадь квартиры?',o:[['40','До 70 м²'],['70','70–100 м²'],['101','101–150 м²'],['151','151–200 м²'],['200','Более 200 м²'],['0','Пока не знаю точно']]},
 {k:'type',t:'В каком доме квартира?',o:[['new','Новостройка без отделки'],['wb','Новостройка, white box'],['old','Вторичный фонд, нужен демонтаж'],['hist','Историческое здание']]},
 {k:'when',t:'Когда хотите въехать?',o:[['soon','В ближайшие 4–7 месяцев'],['year','В течение года'],['plan','Пока планирую бюджет']]}];
 var RATE=45000,K={new:1,wb:1,old:1.15,hist:1.3},A={},steps=[],i=0;

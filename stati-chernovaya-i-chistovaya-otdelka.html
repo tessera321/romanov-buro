@@ -227,7 +227,7 @@ html body :is(.r9-t,.rule p,.founder-info>p:not(.founder-quote),.ally-row p,.fou
   <div class="hdr-drawer gl-drawer" id="hdrDrawer" hidden>
     <div class="gl-dwrap">
       <nav aria-label="Разделы страницы"><span class="gl-cap">На этой странице</span><a class="dl" href="/#portfolio" data-spy="portfolio">Объекты</a><a class="dl" href="/#price" data-spy="price">Цена</a><a class="dl" href="/#standard" data-spy="standard">Гарантии</a><a class="dl" href="/#team" data-spy="team">Команда</a><a class="dl" href="/#faq" data-spy="faq">Вопросы</a></nav>
-      <div><span class="gl-cap">Что ремонтируем</span><div class="gl-dirs"><a class="gl-dir" href="/"><b>Квартиры</b><small>от 45 000 ₽/м², 4–7 месяцев</small><em>Вы здесь</em></a><a class="gl-dir" href="/remont-domov/"><b>Дома и коттеджи</b><small>от 150 м², инженерия и отделка в одном договоре</small><em>Перейти</em></a><a class="gl-dir" href="/remont-kommercheskih-pomeshcheniy/"><b>Коммерция</b><small>бары, лофты, шоурумы — открытие в срок</small><em>Перейти</em></a></div></div>
+      <div><span class="gl-cap">Что ремонтируем</span><div class="gl-dirs"><a class="gl-dir" href="/"><b>Квартиры</b><small>от 45 000 ₽/м², 4–7 месяцев</small><em>Вы здесь</em></a><a class="gl-dir" href="/remont-domov/"><b>Дома и коттеджи</b><small>от 100 м², инженерия и отделка в одном договоре</small><em>Перейти</em></a><a class="gl-dir" href="/remont-kommercheskih-pomeshcheniy/"><b>Коммерция</b><small>бары, лофты, шоурумы — открытие в срок</small><em>Перейти</em></a><a class="gl-dir gl-dir-art" href="/stati/"><b>Статьи о ремонте</b><small>сроки, сметы, договор, инженерия</small><em>Читать</em></a></div></div>
       <div class="gl-dcon"><span class="gl-cap">Связаться</span><a class="gl-phone" href="tel:+79263930450">+7 (926) 393-04-50</a><span class="mail">romanovbyuro@yandex.ru</span><span>Пн–Сб 9:00–20:00 · отвечаем сами, без колл-центра</span><div class="gl-dsoc"><a href="https://t.me/romanovvladimir81" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 4.5 2.6 11.8l6.2 2.1 2.3 6.6 3.4-4.4 5.3 3.9z"/><path d="m8.8 13.9 9.6-6.6"/></svg>Telegram</a><a href="#" aria-label="Написать в MAX"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/></svg>MAX</a></div><a class="btn-primary" href="/#quiz">Рассчитать стоимость</a></div>
     </div>
   </div>
@@ -309,7 +309,7 @@ html body :is(.r9-t,.rule p,.founder-info>p:not(.founder-quote),.ally-row p,.fou
       <a class="btn-primary" href="/#quiz">Рассчитать стоимость</a>
     </div>
     <nav class="ft-col" aria-label="Разделы страницы"><span class="ft-cap">На этой странице</span><a href="/#portfolio">Объекты</a><a href="/#price">Цена</a><a href="/#standard">Гарантии</a><a href="/#team">Команда</a><a href="/#engineering">Инженерия</a><a href="/#faq">Вопросы</a></nav>
-    <nav class="ft-col" aria-label="Направления"><span class="ft-cap">Что ремонтируем</span><a href="/">Квартиры</a><a href="/remont-domov/">Дома и коттеджи</a><a href="/remont-kommercheskih-pomeshcheniy/">Коммерция</a></nav>
+    <nav class="ft-col" aria-label="Направления"><span class="ft-cap">Что ремонтируем</span><a href="/">Квартиры</a><a href="/remont-domov/">Дома и коттеджи</a><a href="/remont-kommercheskih-pomeshcheniy/">Коммерция</a><a class="ft-art" href="/stati/">Статьи</a></nav>
     <div class="ft-col ft-con"><span class="ft-cap">Связаться</span>
       <a class="ft-phone" href="tel:+79263930450">+7 (926) 393-04-50</a><a href="mailto:romanovbyuro@yandex.ru">romanovbyuro@yandex.ru</a>
       <span>Пн–Сб 9:00–20:00</span><span>Москва и область, выезд до 50 км от МКАД</span>
@@ -1120,7 +1120,7 @@ document.addEventListener('play',function(e){if(e.target.tagName==='VIDEO'&&e.ta
 var body=d.querySelector('.fq-body'),chip=d.querySelector('.fq-chip'),bar=d.querySelector('.fq-bar i');
 var FMT={ready:'Есть дизайн-проект',none:'Нужен проект',turnkey:'Под ключ до въезда'};
 var Q=[{k:'format',t:'С чего вы начинаете?',o:[['ready','Есть дизайн-проект'],['none','Нужен проект'],['turnkey','Под ключ до въезда']]},
-{k:'area',t:'Какая площадь квартиры?',o:[['70','70–100 м²'],['101','101–150 м²'],['151','151–200 м²'],['200','Более 200 м²'],['0','Пока не знаю точно']]},
+{k:'area',t:'Какая площадь квартиры?',o:[['40','До 70 м²'],['70','70–100 м²'],['101','101–150 м²'],['151','151–200 м²'],['200','Более 200 м²'],['0','Пока не знаю точно']]},
 {k:'type',t:'В каком доме квартира?',o:[['new','Новостройка без отделки'],['wb','Новостройка, white box'],['old','Вторичный фонд, нужен демонтаж'],['hist','Историческое здание']]},
 {k:'when',t:'Когда хотите въехать?',o:[['soon','В ближайшие 4–7 месяцев'],['year','В течение года'],['plan','Пока планирую бюджет']]}];
 var RATE=45000,K={new:1,wb:1,old:1.15,hist:1.3},A={},steps=[],i=0;
