@@ -30,6 +30,36 @@ else {
     if (strlen($pd) === 11 && in_array($pd[0], ['7', '8'], true)) $pd = substr($pd, 1);
     if (strlen($pd) >= 10 && preg_match('/^(\d)\1+$/', $pd)) $spam = 'телефон';
 }
+
+// Яндекс SmartCaptcha (с 08.12.2026, lead.js версии 7). Ключ сервера — captcha_server_key в private/config.php.
+//  — токен есть и Яндекс подтвердил → заявка обычная;
+//  — токен есть, но Яндекс его отверг → в журнал спама;
+//  — токена нет, а lead.js сообщил о сбое капчи (cap_err) → заявка уходит с пометкой ⚠️;
+//  — токена нет и сбоя нет (запрос мимо сайта, старая страница из кэша) → в журнал спама;
+//  — Яндекс не ответил → заявка уходит с пометкой ⚠️ (сбой Яндекса не должен терять людей).
+$capNote = '';
+$capKey = (string)($config['captcha_server_key'] ?? '');
+if ($spam === '' && $capKey !== '') {
+    $tok = is_string($d['captcha'] ?? null) ? trim($d['captcha']) : '';
+    $capErr = is_string($d['cap_err'] ?? null) ? mb_substr(preg_replace('/[^a-z-]/', '', $d['cap_err']), 0, 20) : '';
+    if ($tok === '') {
+        if ($capErr !== '') $capNote = 'капча не сработала у посетителя (' . $capErr . ') — проверить вручную';
+        else $spam = 'нет капчи';
+    } else {
+        $ipC = trim(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '')[0]);
+        $ch = curl_init('https://smartcaptcha.cloud.yandexcloud.net/validate');
+        curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 5,
+            CURLOPT_POSTFIELDS => http_build_query(['secret' => $capKey, 'token' => mb_substr($tok, 0, 2000), 'ip' => $ipC])]);
+        $resp = curl_exec($ch);
+        $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        $j = $code === 200 ? json_decode((string)$resp, true) : null;
+        if (is_array($j) && ($j['status'] ?? '') === 'ok') { /* человек */ }
+        elseif (is_array($j)) $spam = 'капча не пройдена';
+        else $capNote = 'капчу не удалось проверить (Яндекс не ответил) — проверить вручную';
+    }
+}
+
 if ($spam !== '') {
     $priv = is_dir(dirname(__DIR__) . '/private') ? dirname(__DIR__) . '/private' : dirname(__DIR__, 2) . '/private';
     $ipS = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '')[0];
@@ -102,6 +132,7 @@ $fileLine = fn($f) => $f['name'] . ' (' . max(1, round($f['size'] / 1048576, 1))
 // Telegram (HTML-разметка)
 $t = [];
 $t[] = ($isTest ? '🧪 <b>ТЕСТОВАЯ ЗАЯВКА</b>' : '🔔 <b>Новая заявка с сайта</b>');
+if ($capNote !== '') $t[] = '⚠️ ' . $h($capNote);
 $t[] = '';
 $t[] = '📞 <b>' . $h($phoneNice) . '</b>';
 if ($channel !== '') $t[] = '💬 Связаться: <b>' . $h($channel) . '</b>';
@@ -128,6 +159,7 @@ $tgText = implode("\n", $t);
 // Почта и MAX — тот же порядок, обычным текстом
 $lines = [];
 $lines[] = $isTest ? 'ТЕСТОВАЯ ЗАЯВКА' : 'Новая заявка с сайта romanovbyuro.ru';
+if ($capNote !== '') $lines[] = 'ВНИМАНИЕ: ' . $capNote;
 $lines[] = '';
 $lines[] = 'Телефон: ' . $phoneNice;
 if ($channel !== '') $lines[] = 'Связаться: ' . $channel;

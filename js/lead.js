@@ -38,6 +38,51 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', trapAll); else trapAll();
   try { new MutationObserver(trapAll).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 
+  // 4) Невидимая Яндекс SmartCaptcha: обычный посетитель её не видит, подозрительному Яндекс
+  //    показывает задание. Скрипт капчи грузится при первом касании формы, токен уходит в заявку,
+  //    сервер сверяет его с Яндексом. Если капча не загрузилась или упала — заявка всё равно
+  //    уходит, с пометкой cap_err: живого человека из-за сбоя Яндекса не теряем.
+  var CAPTCHA_KEY = 'ysc1_UCo9K68cqcEGA3Z0YPELx2nCPSAwS6bwf8hgoGMzfebcf782';
+  var capState = '', capWaiters = [];
+  function loadCaptcha() {
+    if (capState) return;
+    capState = 'loading';
+    window.rbCaptchaReady = function () { capState = 'ready'; capWaiters.splice(0).forEach(function (f) { f(); }); };
+    var s = document.createElement('script');
+    s.src = 'https://smartcaptcha.cloud.yandexcloud.net/captcha.js?render=onload&onload=rbCaptchaReady';
+    s.async = true;
+    s.onerror = function () { capState = 'failed'; capWaiters.splice(0).forEach(function (f) { f(); }); };
+    document.head.appendChild(s);
+  }
+  ['focusin', 'input', 'pointerdown'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { if (e.target && e.target.closest && e.target.closest('form')) loadCaptcha(); }, true);
+  });
+  function captchaToken(cb) {
+    var finished = false;
+    function done(token, err) { if (finished) return; finished = true; cb(token || '', err || ''); }
+    loadCaptcha();
+    var loadTimer = setTimeout(function () { if (capState !== 'ready') done('', 'load-timeout'); }, 8000);
+    function run() {
+      clearTimeout(loadTimer);
+      if (finished) return;
+      if (capState !== 'ready' || !window.smartCaptcha) return done('', 'load');
+      try {
+        var box = document.createElement('div');
+        document.body.appendChild(box);
+        var id = window.smartCaptcha.render(box, {
+          sitekey: CAPTCHA_KEY, invisible: true, shieldPosition: 'bottom-left',
+          callback: function (token) { done(token); }
+        });
+        window.smartCaptcha.subscribe(id, 'network-error', function () { done('', 'network'); });
+        window.smartCaptcha.subscribe(id, 'javascript-error', function () { done('', 'js'); });
+        window.smartCaptcha.subscribe(id, 'challenge-hidden', function () { setTimeout(function () { done('', 'closed'); }, 1500); });
+        window.smartCaptcha.execute(id);
+        setTimeout(function () { done('', 'timeout'); }, 120000);
+      } catch (err) { done('', 'js'); }
+    }
+    if (capState === 'ready' || capState === 'failed') run(); else capWaiters.push(run);
+  }
+
   function txt(el) { return (el && el.textContent || '').replace(/\s+/g, ' ').trim(); }
 
   function labelOf(input, form) {
@@ -94,7 +139,7 @@
       page: document.title, url: location.href,
       referrer: (function () { try { return sessionStorage.getItem('rb_ref') || ''; } catch (e) { return ''; } })(),
       utm: utm, website: (form.querySelector('[name="website"]') || {}).value || '',
-      v: 6, t: Date.now() - T0, ti: firstInput ? Date.now() - firstInput : -1
+      v: 7, t: Date.now() - T0, ti: firstInput ? Date.now() - firstInput : -1
     };
   }
 
@@ -141,6 +186,18 @@
 
     // Файл («Прикрепите проект или смету») сначала кладём на сервер, в заявку уходит его номер.
     // Не загрузился (размер, тип, сеть) — заявка всё равно уходит, с пометкой.
+    // Бот по ловушке или времени — отправляем сразу, без капчи (сервер всё равно отложит её в журнал)
+    if (!bot) {
+      var sendOriginal = send;
+      send = function () {
+        captchaToken(function (token, err) {
+          data.captcha = token;
+          if (err) data.cap_err = err;
+          sendOriginal();
+        });
+      };
+    }
+
     if (file && window.fetch && window.FormData) {
       var fd = new FormData(); fd.append('file', file);
       var done = false;
