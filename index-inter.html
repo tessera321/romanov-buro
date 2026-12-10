@@ -1925,7 +1925,7 @@ w.querySelectorAll('[data-to]').forEach(function(b){b.addEventListener('click',f
 <script id="qzfix-js">(function(){var card=document.getElementById('quizStart');if(!card)return;var quiz=card.querySelector('.quiz-container'),form=document.getElementById('quizForm');if(!quiz||!form)return;
 var prog=quiz.querySelector('.quiz-progress');
 var where=form.querySelector('.quiz-result-preview + p');if(where)where.classList.add('qz-where');
-if(where&&!form.querySelector('.qz-docs')){var f=document.createElement('figure');f.className='qz-docs';f.innerHTML='<img src="/img/quiz/docs-mock3.webp" alt="Образец сметы и графика производства работ от БюроРОМАНОВЪ" loading="lazy" decoding="async">';form.insertBefore(f,where);}
+if(where&&!form.querySelector('.qz-docs')){var f=document.createElement('figure');f.className='qz-docs';f.innerHTML='<img src="/img/quiz/docs-mock-apt.webp" alt="Расчёт стоимости, чек-лист «20 ошибок» и каталог 50 проектов от БюроРОМАНОВЪ" loading="lazy" decoding="async">';form.insertBefore(f,where);}
 if(where&&!form.querySelector('.qz-col')){var ttl=form.querySelector('.quiz-form-title'),pv=form.querySelector('.quiz-result-preview'),col=document.createElement('div');col.className='qz-col';var kids=[].slice.call(form.children).filter(function(e){return e!==ttl&&e!==pv;});form.insertBefore(col,kids[0]||null);kids.forEach(function(c){col.appendChild(c);});}
 var prev=form.querySelector('.quiz-result-preview'),qd=prev&&prev.querySelector('.qd');
 function place(){}
