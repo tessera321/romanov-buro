@@ -57,9 +57,29 @@
   ['focusin', 'input', 'pointerdown'].forEach(function (ev) {
     document.addEventListener(ev, function (e) { if (e.target && e.target.closest && e.target.closest('form')) loadCaptcha(); }, true);
   });
+  // Пояснение над окном задания капчи: почему просим его пройти
+  function capNote(show, again) {
+    var n = document.getElementById('rb-cap-note');
+    if (!show) { if (n) n.remove(); return; }
+    if (!n) {
+      n = document.createElement('div');
+      n.id = 'rb-cap-note';
+      n.setAttribute('role', 'status');
+      n.style.cssText = 'position:fixed!important;z-index:2147483647!important;top:14px!important;left:50%!important;transform:translateX(-50%)!important;'
+        + 'width:min(440px,calc(100vw - 24px))!important;box-sizing:border-box!important;padding:14px 18px!important;border-radius:14px!important;'
+        + 'background:#1c1a17!important;border:1px solid rgba(196,164,120,.45)!important;box-shadow:0 12px 40px rgba(0,0,0,.45)!important;'
+        + 'color:#efe8dc!important;font:400 14px/1.45 "Wix Madefor Text","Wix Madefor Display",system-ui,sans-serif!important;text-align:left!important;pointer-events:none!important;';
+      document.body.appendChild(n);
+    }
+    n.innerHTML = '<div style="font-weight:600;color:#d9b98a;margin:0 0 4px;font-size:15px">'
+      + (again ? 'Без проверки заявка не уйдёт' : 'Последний шаг — проверка, что вы не робот') + '</div>'
+      + '<div>Нам приходят фальшивые заявки от ботов, поэтому мы просим пройти короткую проверку. '
+      + 'Выполните задание в окне — мышкой или пальцем, вводить ничего не нужно. Сразу после этого заявка уйдёт Владимиру.</div>';
+  }
+
   function captchaToken(cb) {
     var finished = false;
-    function done(token, err) { if (finished) return; finished = true; cb(token || '', err || ''); }
+    function done(token, err) { if (finished) return; finished = true; capNote(false); cb(token || '', err || ''); }
     loadCaptcha();
     var loadTimer = setTimeout(function () { if (capState !== 'ready') done('', 'load-timeout'); }, 8000);
     function run() {
@@ -75,7 +95,18 @@
         });
         window.smartCaptcha.subscribe(id, 'network-error', function () { done('', 'network'); });
         window.smartCaptcha.subscribe(id, 'javascript-error', function () { done('', 'js'); });
-        window.smartCaptcha.subscribe(id, 'challenge-hidden', function () { setTimeout(function () { done('', 'closed'); }, 1500); });
+        // Задание показали — рядом пояснение, зачем оно. Закрыли, не пройдя, — открываем ещё раз
+        // (случайно промахнулся); закрыли второй раз — заявка уходит с пометкой «closed», сервер ставит ⚠️.
+        var shown = 0;
+        window.smartCaptcha.subscribe(id, 'challenge-visible', function () { shown++; capNote(true, shown > 1); });
+        window.smartCaptcha.subscribe(id, 'success', function () { capNote(false); });
+        window.smartCaptcha.subscribe(id, 'challenge-hidden', function () {
+          setTimeout(function () {
+            if (finished) { capNote(false); return; }
+            if (shown < 2) { try { window.smartCaptcha.reset(id); window.smartCaptcha.execute(id); return; } catch (e) {} }
+            capNote(false); done('', 'closed');
+          }, 1200);
+        });
         window.smartCaptcha.execute(id);
         setTimeout(function () { done('', 'timeout'); }, 120000);
       } catch (err) { done('', 'js'); }

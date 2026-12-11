@@ -45,7 +45,8 @@ if ($spam === '' && $capKey !== '') {
     $tok = is_string($d['captcha'] ?? null) ? trim($d['captcha']) : '';
     $capErr = is_string($d['cap_err'] ?? null) ? mb_substr(preg_replace('/[^a-z-]/', '', $d['cap_err']), 0, 20) : '';
     if ($tok === '') {
-        if ($capErr !== '') $capNote = 'капча не сработала у посетителя (' . $capErr . ') — проверить вручную';
+        if ($capErr === 'closed') $capNote = 'посетитель дважды закрыл проверку «я не робот», не пройдя её — похоже на бота, проверить номер';
+        elseif ($capErr !== '') $capNote = 'капча не сработала у посетителя (' . $capErr . ') — проверить вручную';
         else $spam = 'нет капчи';
     } else {
         $ipC = trim(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '')[0]);
