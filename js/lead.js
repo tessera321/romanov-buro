@@ -75,7 +75,9 @@
       try { n.setAttribute('popover', 'manual'); } catch (e) {}
       document.body.appendChild(n);
     }
-    try { if (n.showPopover) { if (n.matches(':popover-open')) n.hidePopover(); n.showPopover(); } } catch (e) {}
+    // поднимаем поверх ещё раз, когда шторка Яндекса доедет (на телефоне она выезжает с анимацией)
+    var raise = function () { var m = document.getElementById('rb-cap-note'); try { if (m && m.showPopover) { if (m.matches(':popover-open')) m.hidePopover(); m.showPopover(); } } catch (e) {} };
+    raise(); setTimeout(raise, 450); setTimeout(raise, 1300);
     var short = window.innerWidth < 640;
     n.style.setProperty('padding', short ? '10px 14px' : '14px 18px', 'important');
     n.style.setProperty('font-size', short ? '13px' : '14px', 'important');
