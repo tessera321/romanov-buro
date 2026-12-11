@@ -29,6 +29,8 @@ else {
     $pd = preg_replace('/\D/', '', (string)($d['phone'] ?? ''));
     if (strlen($pd) === 11 && in_array($pd[0], ['7', '8'], true)) $pd = substr($pd, 1);
     if (strlen($pd) >= 10 && preg_match('/^(\d)\1+$/', $pd)) $spam = 'телефон';
+    // Номера, которые уже приходили фальшивыми (бот в настоящем браузере с серверов хостинга, 06.12, 08.12 и 11.12.2026)
+    elseif (in_array($pd, ['9202737031', '9202734377'], true)) $spam = 'номер в чёрном списке';
 }
 
 // Яндекс SmartCaptcha (с 08.12.2026, lead.js версии 7). Ключ сервера — captcha_server_key в private/config.php.
@@ -57,6 +59,29 @@ if ($spam === '' && $capKey !== '') {
         if (is_array($j) && ($j['status'] ?? '') === 'ok') { /* человек */ }
         elseif (is_array($j)) $spam = 'капча не пройдена';
         else $capNote = 'капчу не удалось проверить (Яндекс не ответил) — проверить вручную';
+    }
+}
+
+// Заявка с адреса хостинга/дата-центра: обычный человек сидит с домашнего или мобильного интернета.
+// Не отсеиваем (так бывает у VPN), а помечаем ⚠️ — номер стоит проверить до звонка.
+if ($spam === '') {
+    $ipH = trim(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '')[0]);
+    $host = filter_var($ipH, FILTER_VALIDATE_IP) ? (string)@gethostbyaddr($ipH) : '';
+    if ($host !== '' && $host !== $ipH && preg_match('/hosted-by|vds|vps|dedic|server|cloud|hosting|colo|datacent|aeza|timeweb|selectel|firstbyte|beget|hetzner|ovh|contabo|digitalocean|amazonaws|googleusercontent|linode|vultr/i', $host)) {
+        $capNote .= ($capNote !== '' ? '; ' : '') . 'отправлено с сервера хостинга (' . mb_substr($host, 0, 60) . '), а не с домашнего или мобильного интернета — похоже на бота, проверить номер';
+    }
+    // Тот же номер уже оставлял заявку — пишем когда
+    $pdR = preg_replace('/\D/', '', (string)($d['phone'] ?? ''));
+    if (strlen($pdR) === 11) $pdR = substr($pdR, 1);
+    if (strlen($pdR) === 10 && is_file("$private/leads.csv") && ($fhR = fopen("$private/leads.csv", 'r'))) {
+        $seen = '';
+        while (($rr = fgetcsv($fhR)) !== false) {
+            $x = preg_replace('/\D/', '', (string)($rr[1] ?? ''));
+            if (strlen($x) === 11) $x = substr($x, 1);
+            if ($x === $pdR) $seen = substr((string)$rr[0], 8, 2) . '.' . substr((string)$rr[0], 5, 2);
+        }
+        fclose($fhR);
+        if ($seen !== '') $capNote .= ($capNote !== '' ? '; ' : '') . "этот номер уже оставлял заявку $seen";
     }
 }
 
