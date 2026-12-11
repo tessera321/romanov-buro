@@ -69,9 +69,13 @@
       n.style.cssText = 'position:fixed!important;z-index:2147483647!important;' + (narrow ? 'top:10px!important;' : 'top:14px!important;') + 'left:50%!important;transform:translateX(-50%)!important;'
         + 'width:min(440px,calc(100vw - 24px))!important;box-sizing:border-box!important;padding:14px 18px!important;border-radius:14px!important;'
         + 'background:#1c1a17!important;border:1px solid rgba(196,164,120,.45)!important;box-shadow:0 12px 40px rgba(0,0,0,.45)!important;'
-        + 'color:#efe8dc!important;font:400 14px/1.45 "Wix Madefor Text","Wix Madefor Display",system-ui,sans-serif!important;text-align:left!important;pointer-events:none!important;';
+        + 'color:#efe8dc!important;font:400 14px/1.45 "Wix Madefor Text","Wix Madefor Display",system-ui,sans-serif!important;text-align:left!important;pointer-events:none!important;'
+        + 'right:auto!important;bottom:auto!important;margin:0!important;height:auto!important;overflow:visible!important;';
+      // Яндекс выводит задание в верхнем слое страницы (поверх любого z-index) — кладём пояснение туда же, поверх
+      try { n.setAttribute('popover', 'manual'); } catch (e) {}
       document.body.appendChild(n);
     }
+    try { if (n.showPopover) { if (n.matches(':popover-open')) n.hidePopover(); n.showPopover(); } } catch (e) {}
     var short = window.innerWidth < 640;
     n.style.setProperty('padding', short ? '10px 14px' : '14px 18px', 'important');
     n.style.setProperty('font-size', short ? '13px' : '14px', 'important');
