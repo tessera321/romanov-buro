@@ -65,16 +65,22 @@
       n = document.createElement('div');
       n.id = 'rb-cap-note';
       n.setAttribute('role', 'status');
-      n.style.cssText = 'position:fixed!important;z-index:2147483647!important;top:14px!important;left:50%!important;transform:translateX(-50%)!important;'
+      var narrow = window.innerWidth < 640;
+      n.style.cssText = 'position:fixed!important;z-index:2147483647!important;' + (narrow ? 'bottom:12px!important;' : 'top:14px!important;') + 'left:50%!important;transform:translateX(-50%)!important;'
         + 'width:min(440px,calc(100vw - 24px))!important;box-sizing:border-box!important;padding:14px 18px!important;border-radius:14px!important;'
         + 'background:#1c1a17!important;border:1px solid rgba(196,164,120,.45)!important;box-shadow:0 12px 40px rgba(0,0,0,.45)!important;'
         + 'color:#efe8dc!important;font:400 14px/1.45 "Wix Madefor Text","Wix Madefor Display",system-ui,sans-serif!important;text-align:left!important;pointer-events:none!important;';
       document.body.appendChild(n);
     }
-    n.innerHTML = '<div style="font-weight:600;color:#d9b98a;margin:0 0 4px;font-size:15px">'
+    var short = window.innerWidth < 640;
+    n.style.setProperty('padding', short ? '10px 14px' : '14px 18px', 'important');
+    n.style.setProperty('font-size', short ? '13px' : '14px', 'important');
+    n.innerHTML = '<div style="font-weight:600;color:#d9b98a;margin:0 0 3px;font-size:' + (short ? '14px' : '15px') + '">'
       + (again ? 'Без проверки заявка не уйдёт' : 'Последний шаг — проверка, что вы не робот') + '</div>'
-      + '<div>Нам приходят фальшивые заявки от ботов, поэтому мы просим пройти короткую проверку. '
-      + 'Выполните задание в окне — мышкой или пальцем, вводить ничего не нужно. Сразу после этого заявка уйдёт Владимиру.</div>';
+      + (short
+        ? '<div>Так мы отсекаем фальшивые заявки ботов. Сдвиньте ползунок — вводить ничего не нужно.</div>'
+        : '<div>Нам приходят фальшивые заявки от ботов, поэтому мы просим пройти короткую проверку. '
+          + 'Выполните задание в окне — мышкой или пальцем, вводить ничего не нужно. Сразу после этого заявка уйдёт Владимиру.</div>');
   }
 
   function captchaToken(cb) {
