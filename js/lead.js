@@ -66,7 +66,7 @@
       n.id = 'rb-cap-note';
       n.setAttribute('role', 'status');
       var narrow = window.innerWidth < 640;
-      n.style.cssText = 'position:fixed!important;z-index:2147483647!important;' + (narrow ? 'bottom:12px!important;' : 'top:14px!important;') + 'left:50%!important;transform:translateX(-50%)!important;'
+      n.style.cssText = 'position:fixed!important;z-index:2147483647!important;' + (narrow ? 'top:10px!important;' : 'top:14px!important;') + 'left:50%!important;transform:translateX(-50%)!important;'
         + 'width:min(440px,calc(100vw - 24px))!important;box-sizing:border-box!important;padding:14px 18px!important;border-radius:14px!important;'
         + 'background:#1c1a17!important;border:1px solid rgba(196,164,120,.45)!important;box-shadow:0 12px 40px rgba(0,0,0,.45)!important;'
         + 'color:#efe8dc!important;font:400 14px/1.45 "Wix Madefor Text","Wix Madefor Display",system-ui,sans-serif!important;text-align:left!important;pointer-events:none!important;';
